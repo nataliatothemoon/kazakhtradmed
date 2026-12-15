@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { PlantCard } from "@/components/catalog/plant-card";
 import { PlantFilters } from "@/components/catalog/plant-filters";
 import type { FilterState } from "@/components/catalog/plant-filters";
+import { PageShell, SectionHeader } from "@/components/site/section";
 import { allFamilies, allTags } from "@/lib/plants/catalog";
 import { searchPlants } from "@/lib/plants/search";
 
@@ -32,16 +33,13 @@ export default async function PlantsPage({
   });
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="font-heading text-3xl">Plant catalog</h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          Search a condition first — eczema, itch, wound, stomach — or a Latin
-          name, family, or local name. A condition match is listed before a
-          name-only match. Traditional uses and lab assays stay separate on
-          each monograph.
-        </p>
-      </div>
+    <PageShell className="space-y-10">
+      <SectionHeader
+        as="h1"
+        eyebrow="Catalog"
+        title="Plant catalog"
+        intro="Search a condition first — eczema, itch, wound, stomach — or a Latin name, family, or local name. A condition match is listed before a name-only match. Traditional uses and lab assays stay separate on each monograph."
+      />
       <Suspense>
         <PlantFilters
           key={[params.q, params.tag, params.family, params.evidence].join("|")}
@@ -50,13 +48,13 @@ export default async function PlantsPage({
           initial={initialFilters(params)}
         />
       </Suspense>
-      <p className="text-sm text-muted-foreground">
+      <p className="mono-label border-t hairline pt-6 text-ivory-400">
         {results.length} record{results.length === 1 ? "" : "s"}
         {params.tag ? ` tagged “${params.tag}”` : ""}
         {params.q ? ` matching “${params.q}”` : ""}
       </p>
       {results.length === 0 ? (
-        <div className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">
+        <div className="border border-dashed border-ivory-50/20 p-10 text-center text-ivory-300">
           Nothing matched that condition. Try eczema, itch, wound, or stomach,
           or clear a filter.
         </div>
@@ -69,7 +67,7 @@ export default async function PlantsPage({
           </div>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }
 

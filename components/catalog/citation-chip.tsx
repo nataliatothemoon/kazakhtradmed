@@ -12,7 +12,10 @@ export function CitationChip({
 }) {
   const source = getSource(sourceId);
   return (
-    <Badge variant="outline" className="max-w-full font-normal">
+    <Badge
+      variant="outline"
+      className="h-auto max-w-full py-1 font-mono text-[0.6875rem] tracking-normal normal-case"
+    >
       <Link href="/sources" className="truncate">
         {source?.shortTitle ?? sourceId}
         {locator ? ` · ${locator}` : ""}

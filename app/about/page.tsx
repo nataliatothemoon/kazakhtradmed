@@ -1,13 +1,14 @@
 import { DisclaimerBanner } from "@/components/site/disclaimer";
+import { PageShell, SectionHeader } from "@/components/site/section";
 
 export const metadata = { title: "About" };
 
 export default function AboutPage() {
   return (
-    <div className="space-y-6">
-      <h1 className="font-heading text-3xl">About this catalog</h1>
+    <PageShell className="space-y-12">
+      <SectionHeader as="h1" eyebrow="About" title="About this catalog" />
       <DisclaimerBanner />
-      <div className="max-w-2xl space-y-4 text-pretty">
+      <div className="max-w-2xl space-y-6 text-base leading-relaxed text-ivory-300 text-pretty sm:text-lg">
         <p>
           Dala dári (steppe medicine) is an MVP educational catalog. It does not
           practice Kazakh traditional diagnostics. Pulse reading, tongue and eye
@@ -30,6 +31,6 @@ export default function AboutPage() {
           prototype does not run a herb–drug interaction engine.
         </p>
       </div>
-    </div>
+    </PageShell>
   );
 }

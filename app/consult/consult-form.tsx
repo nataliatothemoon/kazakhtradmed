@@ -64,20 +64,20 @@ export function ConsultForm() {
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-      <form onSubmit={onSubmit} className="space-y-6">
+    <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <form onSubmit={onSubmit} className="space-y-10">
         <DisclaimerBanner />
-        <fieldset className="space-y-3">
-          <legend className="font-heading text-xl">Skin symptoms</legend>
-          <p className="text-sm text-muted-foreground">
+        <fieldset className="space-y-4">
+          <legend className="serif-display text-2xl text-ivory-50">Skin symptoms</legend>
+          <p className="text-sm text-ivory-400">
             This is not a differential diagnosis of eczema versus psoriasis. Tick
             what you want to look up in the catalog.
           </p>
           {SYMPTOM_OPTIONS.map((option) => (
-            <label key={option.id} className="flex items-start gap-2 text-sm">
+            <label key={option.id} className="flex items-start gap-3 text-sm text-ivory-100">
               <input
                 type="checkbox"
-                className="mt-1"
+                className="mt-0.5"
                 checked={symptoms.includes(option.id)}
                 onChange={() => toggle(symptoms, option.id, setSymptoms)}
               />
@@ -85,13 +85,13 @@ export function ConsultForm() {
             </label>
           ))}
         </fieldset>
-        <fieldset className="space-y-3">
-          <legend className="font-heading text-xl">Red flags</legend>
+        <fieldset className="space-y-4">
+          <legend className="serif-display text-2xl text-ivory-50">Red flags</legend>
           {RED_FLAGS.map((flag) => (
-            <label key={flag.id} className="flex items-start gap-2 text-sm">
+            <label key={flag.id} className="flex items-start gap-3 text-sm text-ivory-100">
               <input
                 type="checkbox"
-                className="mt-1"
+                className="mt-0.5"
                 checked={flags.includes(flag.id)}
                 onChange={() => toggle(flags, flag.id, setFlags)}
               />
@@ -108,10 +108,10 @@ export function ConsultForm() {
             placeholder="Anything already tried, duration, location on the body…"
           />
         </div>
-        <label className="flex items-start gap-2 text-sm">
+        <label className="flex items-start gap-3 text-sm text-ivory-100">
           <input
             type="checkbox"
-            className="mt-1"
+            className="mt-0.5"
             checked={underCare}
             onChange={(event) => setUnderCare(event.target.checked)}
           />
@@ -126,9 +126,9 @@ export function ConsultForm() {
         {blocked ? (
           <div
             role="alert"
-            className="rounded-xl border border-destructive bg-destructive/10 p-5"
+            className="border border-destructive/60 bg-destructive/10 p-6"
           >
-            <h2 className="font-heading text-2xl">Seek urgent care</h2>
+            <h2 className="serif-display text-3xl text-ivory-50">Seek urgent care</h2>
             <p className="mt-2">
               Those warning signs are outside this catalog. Do not use herbal
               matching. Contact emergency services or a clinician now.
@@ -139,7 +139,7 @@ export function ConsultForm() {
         {matches && !blocked && matches.length === 0 ? (
           <div
             role="status"
-            className="rounded-xl border border-dashed p-6 text-muted-foreground"
+            className="border border-dashed border-ivory-50/20 p-6 text-ivory-300"
           >
             No encoded traditional uses matched those tags. Try a broader skin
             tag or browse the catalog.
@@ -148,12 +148,12 @@ export function ConsultForm() {
 
         {summary ? (
           <div className="rounded-xl bg-card p-4 text-sm ring-1 ring-foreground/10">
-            <p className="mb-1 font-medium">Readable summary of retrieved rows</p>
+            <p className="mono-label mb-2 text-ivory-400">Readable summary of retrieved rows</p>
             <p className="whitespace-pre-wrap">{summary}</p>
-            {busy ? <p className="mt-2 text-muted-foreground">Writing…</p> : null}
+            {busy ? <p className="mt-2 text-ivory-400">Writing…</p> : null}
           </div>
         ) : busy ? (
-          <p className="text-sm text-muted-foreground">Optional summary loading…</p>
+          <p className="text-sm text-ivory-400">Optional summary loading…</p>
         ) : null}
 
         {matches?.map((row) => {
@@ -161,14 +161,14 @@ export function ConsultForm() {
           return (
           <article
             key={row.plant.id}
-            className="space-y-2 rounded-xl bg-card p-4 ring-1 ring-foreground/10"
+            className="space-y-3 rounded-xl bg-card p-5 ring-1 ring-foreground/10 sm:p-6"
           >
-            <h3 className="font-heading text-xl italic">
+            <h3 className="font-serif text-2xl font-normal italic">
               <Link href={`/plants/${row.plant.id}`} className="hover:underline">
                 {row.plant.scientificName}
               </Link>
             </h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-ivory-400">
               {[row.plant.names.english, row.plant.names.chinese, row.plant.family]
                 .filter(Boolean)
                 .join(" · ")}
@@ -177,19 +177,19 @@ export function ConsultForm() {
               <>
                 <p>{cited.condition}</p>
                 {cited.preparation ? (
-                  <p className="text-sm">
-                    <span className="font-medium">Preparation as published: </span>
+                  <p className="text-sm text-ivory-100">
+                    <span className="mono-label mr-2 text-ivory-400">Preparation as published</span>
                     {cited.preparation}
                   </p>
                 ) : null}
                 {cited.partUsed ? (
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-ivory-400">
                     Part: {cited.partUsed}
                   </p>
                 ) : null}
               </>
             ) : (
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-ivory-400">
                 Tagged for the selected symptoms, without a matching cited
                 sentence. Any numbers below are in-vitro assays, not a topical
                 recipe.
@@ -201,11 +201,11 @@ export function ConsultForm() {
               ) : null}
             </div>
             {row.plant.bioassays.length > 0 ? (
-              <details className="rounded-lg bg-muted/50 p-3 text-sm">
-                <summary className="cursor-pointer font-medium">
+              <details className="border hairline bg-ink-900 p-4 text-sm">
+                <summary className="cursor-pointer text-ivory-100">
                   In vitro assays ({row.plant.bioassays.length}) — not a dose
                 </summary>
-                <ul className="mt-2 space-y-1 text-muted-foreground">
+                <ul className="mt-3 space-y-1 text-ivory-400">
                   {row.plant.bioassays.map((assay, index) => (
                     <li key={`${assay.target}-${index}`}>
                       {assay.target}: {assay.value} {assay.unit} ({assay.metric})

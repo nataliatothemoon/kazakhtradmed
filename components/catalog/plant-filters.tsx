@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Input, Label } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Input, Label, Select } from "@/components/ui/input";
 
 const EVIDENCE = [
   { value: "all", label: "Any evidence" },
@@ -47,13 +48,13 @@ export function PlantFilters({
 
   return (
     <form
-      className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid gap-x-4 gap-y-5 sm:grid-cols-2 lg:grid-cols-4"
       onSubmit={(event) => {
         event.preventDefault();
         push(filters);
       }}
     >
-      <div className="space-y-1.5 sm:col-span-2">
+      <div className="space-y-2 sm:col-span-2">
         <Label htmlFor="q">Search a condition</Label>
         <Input
           id="q"
@@ -63,12 +64,11 @@ export function PlantFilters({
           placeholder="eczema, itch, wound, stomach…"
         />
       </div>
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor="tag">Condition tag</Label>
-        <select
+        <Select
           id="tag"
           name="tag"
-          className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm"
           value={filters.tag}
           onChange={(event) => changeSelect("tag", event.target.value)}
         >
@@ -78,14 +78,13 @@ export function PlantFilters({
               {tag}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor="family">Family</Label>
-        <select
+        <Select
           id="family"
           name="family"
-          className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm"
           value={filters.family}
           onChange={(event) => changeSelect("family", event.target.value)}
         >
@@ -95,14 +94,13 @@ export function PlantFilters({
               {family}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor="evidence">Evidence</Label>
-        <select
+        <Select
           id="evidence"
           name="evidence"
-          className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm"
           value={filters.evidence}
           onChange={(event) => changeSelect("evidence", event.target.value)}
         >
@@ -111,15 +109,12 @@ export function PlantFilters({
               {item.label}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
       <div className="flex items-end gap-2">
-        <button
-          type="submit"
-          className="h-9 rounded-lg bg-primary px-3 text-sm text-primary-foreground"
-        >
+        <Button type="submit" className="w-full sm:w-auto">
           Search
-        </button>
+        </Button>
       </div>
     </form>
   );
